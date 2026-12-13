@@ -1,0 +1,17 @@
+{
+  "properties": {
+    "displayName": "Deny Direct Public IP Addresses in Workload Spokes",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Blocks direct Public IP creation in Spoke subscriptions to enforce Hub Azure Firewall egress/ingress.",
+    "policyRule": {
+      "if": {
+        "field": "type",
+        "equals": "Microsoft.Network/publicIPAddresses"
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

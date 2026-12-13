@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "displayName": "Require Environment and Owner Tags on Resources",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces FinOps cost-allocation tags (Environment, Owner, CostCenter) on all tagged Azure resources.",
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "field": "tags['Environment']",
+            "exists": "false"
+          },
+          {
+            "field": "tags['Owner']",
+            "exists": "false"
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

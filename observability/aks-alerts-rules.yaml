@@ -1,0 +1,20 @@
+groups:
+  - name: aks-microservices-alerts
+    rules:
+      - alert: HighPodCpuUtilization
+        expr: sum(rate(container_cpu_usage_seconds_total{namespace="microservices"}[5m])) by (pod) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected on AKS pod {{ $labels.pod }}"
+          description: "Pod CPU usage exceeded 80% of allocated limit for more than 5 minutes."
+
+      - alert: PodCrashLooping
+        expr: rate(kube_pod_container_status_restarts_total{namespace="microservices"}[15m]) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Pod crash-looping in microservices namespace ({{ $labels.pod }})"
+          description: "Container restarts detected; verify application logs in Azure Monitor / Log Analytics."

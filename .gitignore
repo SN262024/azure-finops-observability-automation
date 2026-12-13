@@ -1,0 +1,6 @@
+*.csv
+*.json.out
+*.log
+.env
+.DS_Store
+Thumbs.db
